@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swetha Medicals — Pharmacy Management</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button type="button" class="brand-link" data-nav="dashboard">
+            <span class="brand-mark" style="width:36px;height:36px;font-size:0.95rem;">SM</span>
+            <span>
+              Swetha Medicals
+              <span class="brand-sub">Pharmacy Counter &amp; Inventory</span>
+            </span>
+          </button>
+
+          <div class="nav-dropdown-wrap">
+            <button
+              type="button"
+              id="pharmacy-dropdown-btn"
+              class="nav-dropdown-btn"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              Pharmacy ▾
+            </button>
+            <div id="pharmacy-dropdown-menu" class="nav-dropdown-menu" role="menu"></div>
+          </div>
+
+          <nav class="quick-nav-pills" aria-label="Primary pharmacy shortcuts">
+            <button type="button" class="pill-tab active" data-nav="dashboard">Dashboard</button>
+            <button type="button" class="pill-tab" data-nav="billing">New Billing</button>
+            <button type="button" class="pill-tab" data-nav="stock">Stock Details</button>
+            <button type="button" class="pill-tab" data-nav="prescriptions">Prescriptions</button>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <span id="staff-display-name" class="staff-chip">Pharmacy Staff</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo">Reset Data</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="main-wrap"></main>
+
+    <script defer src="js/calc.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/seed.js"></script>
+    <script defer src="js/receipt.js"></script>
+    <script defer src="js/views/dashboard.js"></script>
+    <script defer src="js/views/billing.js"></script>
+    <script defer src="js/views/history.js"></script>
+    <script defer src="js/views/stock.js"></script>
+    <script defer src="js/views/expiry.js"></script>
+    <script defer src="js/views/lowstock.js"></script>
+    <script defer src="js/views/prescriptions.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>

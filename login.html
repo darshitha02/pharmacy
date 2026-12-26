@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmacy Login — Swetha Medicals</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="login-body">
+    <main class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">SM</div>
+        <div>
+          <h1>Swetha Medicals</h1>
+          <span class="brand-sub">Hospital Pharmacy Counter Portal</span>
+        </div>
+      </div>
+      <p class="login-subtitle">
+        Sign in with Pharmacy Staff credentials to access billing, stock management, expiry alerts, and paper prescription records.
+      </p>
+
+      <div class="demo-creds-box">
+        <div>
+          <strong>Demo Credentials</strong><br />
+          Username: <code>pharmacy</code> · Password: <code>pharmacy123</code>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="fill-demo-creds">Fill</button>
+      </div>
+
+      <div id="login-error" class="alert-banner alert-error" style="display:none;" role="alert"></div>
+
+      <form id="pharmacy-login-form">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="pharmacy" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">
+          Sign In to Pharmacy Counter
+        </button>
+      </form>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script>
+      (function () {
+        const storage = window.MediSphere.storage;
+        const existing = storage.getSession();
+        if (existing && existing.username) {
+          window.location.href = "index.html";
+          return;
+        }
+
+        const form = document.getElementById("pharmacy-login-form");
+        const userEl = document.getElementById("login-username");
+        const passEl = document.getElementById("login-password");
+        const errEl = document.getElementById("login-error");
+
+        document.getElementById("fill-demo-creds").addEventListener("click", () => {
+          userEl.value = "pharmacy";
+          passEl.value = "pharmacy123";
+          errEl.style.display = "none";
+        });
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          errEl.style.display = "none";
+          const username = userEl.value.trim();
+          const password = passEl.value;
+
+          if (username === "pharmacy" && password === "pharmacy123") {
+            storage.setSession({
+              username: "pharmacy",
+              displayName: "Pharmacy Counter Staff",
+              role: "Pharmacy Staff",
+              loggedInAt: new Date().toISOString(),
+            });
+            window.location.href = "index.html";
+          } else {
+            errEl.textContent = "Invalid credentials. Use Username: pharmacy and Password: pharmacy123.";
+            errEl.style.display = "flex";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
